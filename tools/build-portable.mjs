@@ -10,7 +10,7 @@ if (!destination || process.argv.length !== 3) {
   process.exit(2);
 }
 
-const read = (name) => readFile(new URL(name, source), 'utf8');
+const read = async (name) => (await readFile(new URL(name, source), 'utf8')).replaceAll('\r\n', '\n');
 if (resolve(destination) === fileURLToPath(new URL('index.html', source))) {
   throw new Error('Choose a destination other than the source index.html.');
 }

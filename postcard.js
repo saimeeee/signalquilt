@@ -2,15 +2,15 @@
 (() => {
   "use strict";
   const colors = [
-    ["#f27956", "#ffdd9e"], ["#b8dca3", "#457c67"], ["#f7cc71", "#c56346"],
-    ["#ceacdf", "#805b91"], ["#f6b999", "#de7351"], ["#e2ebac", "#83a47b"],
-    ["#e8bd60", "#fff0be"], ["#9cc6bf", "#52837d"]
+    ["#ff7958", "#ffe5aa"], ["#afbfff", "#3b57cb"], ["#ffd160", "#e06132"],
+    ["#d6bef4", "#8457a9"], ["#ffc4a4", "#e76d41"], ["#e3d9ff", "#7065b8"],
+    ["#f4bc40", "#ffe7ac"], ["#b2d7fb", "#3877bb"]
   ];
   const encoder = new TextEncoder();
   const decoder = new TextDecoder();
   const key = "SignalQuiltScore";
   const pngSignature = [137, 80, 78, 71, 13, 10, 26, 10];
-  const ink = "#202c25";
+  const ink = "#222222";
   const mono = "Consolas, 'Courier New', monospace";
   const sans = "'Arial Black', 'Arial', sans-serif";
 
@@ -88,7 +88,7 @@
     const canvas = document.createElement("canvas");
     canvas.width = canvas.height = 1200;
     const ctx = canvas.getContext("2d");
-    const paper = ["#f7f1df", "#eef0eb", "#f7ebd2"][state.voice];
+    const paper = ["#faf7ef", "#edf0fc", "#faf0db"][state.voice];
     ctx.fillStyle = paper;
     ctx.fillRect(0, 0, 1200, 1200);
     patch(ctx, 56, 45, 36, 3);
@@ -99,23 +99,23 @@
     ctx.fillRect(56, 106, 1088, 2);
     letter(ctx, title, 49, 235, "bold 126px Arial, sans-serif");
 
-    ctx.fillStyle = "#1c2a23";
+    ctx.fillStyle = "#242424";
     ctx.fillRect(55, 277, 1090, 623);
     let stitchCount = 0;
     for (let step = 0; step < 16; step++) {
       const x = 72 + step * 66;
       const accent = step % 4 === 0;
       letter(ctx, String(step + 1).padStart(2, "0"), x + 32, 316, "17px " + mono,
-        accent ? "#e5eea7" : "#b1baae", "center");
+        accent ? "#ffe5aa" : "#c0c0c0", "center");
       for (let row = 0; row < 8; row++) {
         const y = 336 + row * 66;
         if (state.rows[row] & (1 << step)) {
           patch(ctx, x, y, 63, row);
           stitchCount++;
         } else {
-          ctx.fillStyle = accent ? "#34443a" : "#304036";
+          ctx.fillStyle = accent ? "#444444" : "#383838";
           ctx.fillRect(x, y, 63, 63);
-          ctx.strokeStyle = "#455447";
+          ctx.strokeStyle = "#535353";
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(x + 29, y + 35);

@@ -1,4 +1,4 @@
-const CACHE = "signal-quilt-studio-v2";
+const CACHE = "signal-quilt-studio-v3";
 const SHELL = ["./", "./index.html", "./style.css", "./engine.js", "./postcard.js", "./studio.js"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
