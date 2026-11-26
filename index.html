@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta property="og:title" content="Signal Quilt — a playable postcard instrument">
+  <meta property="og:description" content="Make a loop on a patchwork grid. Share the score as a link or a PNG your friends can play.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://saimeeee.github.io/signalquilt/docs/preview.png">
+  <meta property="og:image:alt" content="Signal Quilt's hardware-style sequencer with colorful stitched notes">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#d9d8cd">
+  <meta name="description" content="Draw a melody, hear it loop, and send it as a playable PNG. A free offline-friendly patchwork instrument.">
+  <title>Signal Quilt — Patchwork sequencer</title>
+  <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADrSURBVFhH7ZbLDcIwGMa6DCcWYBJ2YW0WKCpSUHCezi/RCwdfks+S1fbQ7XK77mey8cDwfNyLM8PhLwccciQg+UsBSV4NyH0dkMsrAfRVAGUbQFcFULQB9FQAJRtARwVQINwT7kk3gOMadKzfDOCwBT3rVwM46kHX+kUAByOi/lcAL2eI+p8AXswS9d8BPDRE/eIb+DWhgPQEVgk9gfQIeT5L6BXk75B3M4S+AX5EvB9BXwVQtgF0VQBFG0BPBVCyAXRUAAXCPeGedAM4rkHH+s0ADlvQs341gKMedK1fBHAwIur//wdO/x94AbTCZ1lUFYrVAAAAAElFTkSuQmCC">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="engine.js"></script>
+  <script defer src="postcard.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <main class="studio">
+    <div class="instrument">
+      <header class="mast">
+        <a class="brand" href="./index.html" aria-label="Signal Quilt home">
+          <i class="brand-mark" aria-hidden="true"></i>
+          <div><h1>Signal Quilt</h1><p>Patchwork sequencer</p></div>
+        </a>
+        <div class="mast-tools">
+          <div class="sampler" id="sampler" aria-hidden="true"></div>
+          <nav aria-label="Studio actions">
+            <button class="text-btn" id="guide" aria-label="Quick guide"><span class="long-label">Quick </span>guide</button>
+            <button class="key" id="share" aria-label="Share pattern">Share<span class="long-label"> pattern</span> <span class="share-arrow" aria-hidden="true">↗</span></button>
+          </nav>
+        </div>
+      </header>
+
+      <section class="loom" aria-labelledby="pattern-title">
+        <div class="screen">
+          <div class="screen-top">
+            <div class="pattern-name"><i class="status-dot" aria-hidden="true"></i><h2 id="pattern-title">Sunroom</h2></div>
+            <div class="screen-tools">
+              <div class="screen-data"><span>8 pitches × 16 steps</span><i></i><span><b id="count">0</b> stitches</span></div>
+              <div class="edit-tools" aria-label="Edit quilt">
+                <button id="undo" title="Undo the last edit (Ctrl or Command + Z)" disabled>Undo</button>
+                <button id="clear" title="Clear all stitches">Clear</button>
+              </div>
+            </div>
+          </div>
+          <div class="mobile-pages" aria-label="Visible steps">
+            <button data-page="0" aria-pressed="true">Steps 1–8</button>
+            <button data-page="1" aria-pressed="false">Steps 9–16</button>
+          </div>
+          <div id="score" data-page="0">
+            <div class="ruler" id="ruler" aria-hidden="true"></div>
+            <div id="grid" role="grid" aria-label="Melody quilt" aria-rowcount="8" aria-colcount="16" aria-describedby="grid-hint"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="control-strip" aria-label="Instrument controls">
+        <section class="transport">
+          <div class="control-label"><h2>Transport</h2><span class="position" id="position" aria-hidden="true">01 <small>/ 16</small></span></div>
+          <button class="play-btn" id="play"><i aria-hidden="true"></i><span>Play loop</span></button>
+        </section>
+        <section class="library">
+          <h2>Pattern library</h2>
+          <div id="presets"></div>
+        </section>
+        <section class="tempo">
+          <div class="control-label"><label for="tempo">Tempo</label><output for="tempo" id="bpm">104 BPM</output></div>
+          <input id="tempo" type="range" min="50" max="180" value="104">
+        </section>
+        <section class="voice">
+          <h2>Thread tone</h2>
+          <div id="voices" role="group" aria-label="Synthesizer tone"></div>
+        </section>
+      </div>
+
+      <div class="file-strip">
+        <span id="grid-hint">Click or drag to stitch. Send your loop as a playable PNG.</span>
+        <div class="file-tools">
+          <button class="file-btn" id="open-art"><span aria-hidden="true">↑</span> Open artwork</button>
+          <input type="file" accept="image/png,.png" id="art-file" hidden>
+          <button class="file-btn" id="save-art"><span aria-hidden="true">◇</span> Save artwork</button>
+          <button class="file-btn" id="export"><span aria-hidden="true">↓</span> Export WAV</button>
+        </div>
+      </div>
+    </div>
+    <footer><span>Signal Quilt</span><a href="https://github.com/saimeeee/signalquilt" target="_blank" rel="noreferrer">Source code ↗</a></footer>
+  </main>
+
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <button class="dialog-close" data-close aria-label="Close guide">×</button>
+    <h2 id="help-title">Quick guide</h2>
+    <p>The quilt plays from left to right. Each column is an eighth note. The eight rows follow a pentatonic scale, with higher notes at the top.</p>
+    <ul>
+      <li>Click or drag across cells to add or erase stitches.</li>
+      <li>Clear starts a blank quilt. Undo or Ctrl/Command + Z restores your last edit, including a full drag, preset change or imported postcard.</li>
+      <li>Use the arrow keys to explore the grid. Press Enter or Space to toggle the focused cell.</li>
+      <li>Press Space outside a control to start or stop. Adjust tempo or tone while the loop plays.</li>
+      <li>Save artwork creates a 1200 × 1200 PNG postcard with your score inside. Drop the original PNG back onto the studio, or choose Open artwork, to play it again. Screenshots and image editors may discard the score.</li>
+      <li>Share pattern copies the whole score in a link. Export WAV saves one seamless stereo loop.</li>
+    </ul>
+    <p class="muted">Your last edit is saved in this browser when storage is available.</p>
+  </dialog>
+  <dialog id="share-dialog" aria-labelledby="share-title">
+    <button class="dialog-close" data-close aria-label="Close share dialog">×</button>
+    <h2 id="share-title">Share your quilt</h2>
+    <label for="share-url">Copy this pattern link</label>
+    <input id="share-url" type="text" readonly>
+  </dialog>
+  <div class="toast" id="notice" role="status" aria-live="polite"></div>
+  <div class="drop-hint" aria-hidden="true">Drop your playable PNG here</div>
+</body>
+</html>
